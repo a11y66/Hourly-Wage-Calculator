@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hourly Wage Calculator – Discover How Much You Really Earn Per Hour</title>
+  <meta name="description" content="Understand your true hourly wage with a friendly guide and an interactive calculator. Learn why hourly rate matters and how to use it to improve your finances." />
+  <style>
+    :root{
+      --bg:#f7f9fb;
+      --card:#ffffff;
+      --accent:#0b69ff;
+      --muted:#6b7280;
+      --radius:12px;
+      --max-width:900px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#f3f6fb 0%,var(--bg) 100%);
+      font-size:16px;
+      line-height:1.6;
+      color:#0f172a;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:48px;height:48px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#5ad0ff);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      box-shadow:0 4px 18px rgba(11,105,255,0.12);
+    }
+    .hero{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:0 6px 30px rgba(12,30,60,0.06);
+      margin-bottom:18px;
+    }
+    .hero h1{
+      margin:0 0 8px 0;
+      font-size:1.6rem;
+      letter-spacing:-0.2px;
+    }
+    .hero p.lead{
+      margin:0;
+      color:var(--muted);
+    }
+
+    main{display:grid;grid-template-columns:1fr 350px;gap:18px; align-items:start;}
+    @media (max-width:980px){ main{grid-template-columns:1fr;} }
+
+    article{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:0 6px 18px rgba(12,30,60,0.04);
+    }
+    article h2{margin-top:18px}
+    article ul{margin:8px 0 16px 20px;color:var(--muted)}
+    .cta{
+      display:inline-block;
+      margin-top:12px;
+      padding:10px 14px;
+      background:linear-gradient(90deg,var(--accent),#3db8ff);
+      color:white;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow:0 6px 20px rgba(11,105,255,0.12);
+    }
+
+    aside{
+      position:relative;
+      top:0;
+    }
+    .card{
+      background:linear-gradient(180deg,#ffffff,#fbfeff);
+      border-radius:12px;
+      padding:18px;
+      box-shadow:0 6px 24px rgba(8,20,40,0.06);
+    }
+
+    /* Calculator form */
+    .calc-title{font-size:1.05rem;margin:0 0 8px 0}
+    .field{display:flex;flex-direction:column;margin-bottom:10px}
+    label{font-size:0.9rem;color:var(--muted);margin-bottom:6px}
+    input[type="number"], select{
+      padding:10px 12px;border-radius:10px;border:1px solid #e6eefb;outline:none;font-size:1rem;
+      box-shadow:inset 0 1px 0 rgba(16,24,40,0.02);
+    }
+    input[type="number"]:focus{border-color:rgba(11,105,255,0.4);box-shadow:0 6px 18px rgba(11,105,255,0.06)}
+    .row{display:flex;gap:10px}
+    .row .field{flex:1}
+    button.calc-btn{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:white;font-weight:700;
+      cursor:pointer;margin-top:6px;
+      box-shadow:0 8px 28px rgba(11,105,255,0.14);
+    }
+    .result{
+      margin-top:12px;padding:12px;border-radius:10px;background:#f4f9ff;border:1px solid #e6f0ff;font-weight:700;
+      color:#032b66;
+    }
+
+    /* FAQ accordion */
+    .faq{margin-top:16px}
+    .faq-item{border-top:1px solid #eef4ff;padding:12px 0}
+    .faq-item button{
+      width:100%;text-align:left;border:0;background:none;padding:0;font-size:1rem;font-weight:600;
+      color:#0f172a;cursor:pointer;
+    }
+    .faq-item p{margin:8px 0 0;color:var(--muted)}
+    .small{font-size:0.9rem;color:var(--muted)}
+
+    footer{
+      margin-top:18px;text-align:center;color:var(--muted);font-size:0.9rem;
+    }
+
+    /* Accessibility focus */
+    a:focus, button:focus, input:focus { outline: 3px solid rgba(11,105,255,0.15); outline-offset:3px; }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true">HW</div>
+        <div>
+          <div style="font-weight:700">Hourly Insights</div>
+          <div class="small">Know the value of your time</div>
+        </div>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#calculator" class="cta">Use Calculator</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Hourly Wage Calculator – Discover How Much You Really Earn Per Hour</h1>
+      <p class="lead">A friendly guide to calculate your hourly wage, understand its benefits, and use that knowledge to make smarter financial and career decisions.</p>
+    </section>
+
+    <main>
+      <article aria-labelledby="article-heading">
+        <h2 id="article-heading">Why Your Hourly Wage Matters</h2>
+        <p>In today’s modern job market, understanding your true hourly wage is more important than ever. Whether you’re a full-time employee, part-time worker, freelancer, or entrepreneur, knowing exactly how much you earn per hour helps you make smarter career and financial decisions. Most people only focus on their monthly or annual salary, but that doesn’t always reflect the real value of their time and effort.</p>
+
+        <p>The <a href="https://www.hourlywagecalculator.com/" target="_blank" rel="noopener noreferrer">Hourly Wage Calculator</a> is a simple yet powerful tool that helps you determine your exact hourly earnings. By entering a few basic details—such as your salary, work hours per week, and number of weeks worked per year—you can instantly see what your time is truly worth.</p>
+
+        <h3>What you can do with your hourly wage</h3>
+        <ul>
+          <li><strong>Compare job offers:</strong> Evaluate which position offers better value for your time.</li>
+          <li><strong>Negotiate better pay:</strong> Knowing your hourly worth makes salary discussions more confident.</li>
+          <li><strong>Set freelance rates:</strong> Charge clients fairly and profitably.</li>
+          <li><strong>Track productivity:</strong> See how efficiently you use your work hours and prioritize high-value tasks.</li>
+        </ul>
+
+        <h3>How the calculator works</h3>
+        <p>Using the calculator is easy: enter your annual, monthly, or weekly salary and the average hours you work each week. The calculator will convert that information into an accurate hourly rate. For example, if you earn $50,000 per year and work 40 hours per week, your hourly wage is about <strong>$24</strong> per hour—helpful for budgeting and career planning.</p>
+
+        <h3>Benefits of calculating your hourly wage</h3>
+        <p>Knowing your hourly rate isn’t just curiosity — it’s practical. It helps with:</p>
+        <ul>
+          <li><strong>Financial planning:</strong> Know how many hours it takes to afford specific costs.</li>
+          <li><strong>Time management:</strong> Focus on high-value activities.</li>
+          <li><strong>Fair compensation:</strong> Strengthen your case in salary negotiations.</li>
+          <li><strong>Freelancers:</strong> Set accurate client pricing and avoid undervaluing yourself.</li>
+        </ul>
+
+        <h3>Final thoughts</h3>
+        <p>Your time is your most valuable resource. Knowing its worth empowers you to plan your future wisely. Use simple tools to calculate your earnings and take full control of your personal and professional growth.</p>
+
+        <section class="faq" aria-label="Frequently asked questions">
+          <h3>FAQ</h3>
+
+          <div class="faq-item">
+            <button aria-expanded="false" aria-controls="faq1" data-target="faq1">How do I calculate hourly wage from annual salary?</button>
+            <p id="faq1" hidden>Divide your annual salary by (weeks worked per year × hours worked per week). For example: $50,000 / (52 × 40) ≈ $24.04 per hour.</p>
+          </div>
+
+          <div class="faq-item">
+            <button aria-expanded="false" aria-controls="faq2" data-target="faq2">Do I include paid time off or holidays?</button>
+            <p id="faq2" hidden>It depends. If you want a true hourly rate including paid time off, include the paid hours in your total worked hours per year. Excluding PTO will increase your calculated hourly rate.</p>
+          </div>
+
+          <div class="faq-item">
+            <button aria-expanded="false" aria-controls="faq3" data-target="faq3">Can freelancers use this?</button>
+            <p id="faq3" hidden>Yes—freelancers can use it to set hourly rates by estimating billable hours and desired annual income.</p>
+          </div>
+        </section>
+      </article>
+
+      <aside>
+        <div class="card" id="calculator" aria-labelledby="calc-heading">
+          <h3 id="calc-heading" class="calc-title">Interactive Hourly Wage Calculator</h3>
+          <p class="small">Enter your income and weekly hours to calculate an hourly rate instantly.</p>
+
+          <div role="form" aria-label="Hourly wage calculator form">
+            <div class="field">
+              <label for="income">Income amount</label>
+              <input id="income" type="number" min="0" step="0.01" placeholder="e.g., 50000" aria-describedby="incomeHelp">
+              <div id="incomeHelp" class="small">Type your annual, monthly, or weekly income below and choose the period.</div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="period">Income period</label>
+                <select id="period" aria-label="Income period">
+                  <option value="year">Per year</option>
+                  <option value="month">Per month</option>
+                  <option value="week">Per week</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="hours">Hours per week</label>
+                <input id="hours" type="number" min="0" step="0.1" value="40" aria-label="Hours worked per week">
+              </div>
+            </div>
+
+            <button class="calc-btn" id="calcBtn" type="button" aria-controls="result">Calculate</button>
+
+            <div id="result" class="result" role="status" aria-live="polite" hidden>
+              Your hourly wage: <span id="hourlyValue">—</span>
+            </div>
+
+            <div style="margin-top:10px" class="small">Quick tip: For freelancers, use your <em>billable</em> hours (not total hours) for accurate rates.</div>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="card" aria-labelledby="learn-heading" style="margin-top:12px">
+          <h4 id="learn-heading" style="margin:0 0 8px 0">Want a direct tool?</h4>
+          <p class="small">If you prefer a dedicated calculator, try the external <strong>Hourly Wage Calculator</strong> tool for more options and presets.</p>
+          <a class="cta" href="https://www.hourlywagecalculator.com/" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px">Open Hourly Wage Calculator</a>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Hourly Insights — Simple tools & clear thinking</div>
+    </footer>
+  </div>
+
+  <script>
+    // Basic calculator logic
+    (function(){
+      const incomeEl = document.getElementById('income');
+      const periodEl = document.getElementById('period');
+      const hoursEl = document.getElementById('hours');
+      const calcBtn = document.getElementById('calcBtn');
+      const resultBox = document.getElementById('result');
+      const hourlyValue = document.getElementById('hourlyValue');
+
+      function showResult(text){
+        hourlyValue.textContent = text;
+        resultBox.hidden = false;
+      }
+
+      function formatCurrency(val){
+        // Simple formatting without relying on locale
+        return '$' + Number(val).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+      }
+
+      calcBtn.addEventListener('click', function(){
+        const income = parseFloat(incomeEl.value);
+        const period = periodEl.value;
+        const hoursPerWeek = parseFloat(hoursEl.value);
+
+        if (!income || income < 0 || !hoursPerWeek || hoursPerWeek <= 0){
+          showResult('Please enter valid income and hours.');
+          return;
+        }
+
+        // Convert income to annual
+        let annualIncome = income;
+        if (period === 'month') annualIncome = income * 12;
+        if (period === 'week') annualIncome = income * 52;
+
+        const weeksPerYear = 52;
+        const annualHours = hoursPerWeek * weeksPerYear;
+        const hourly = annualIncome / annualHours;
+
+        showResult(formatCurrency(hourly) + ' per hour');
+      });
+
+      // FAQ accordion behavior
+      document.querySelectorAll('.faq-item button').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const target = btn.getAttribute('data-target');
+          const panel = document.getElementById(target);
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', !expanded);
+          if(!expanded){ panel.hidden = false; panel.style.display = 'block'; }
+          else { panel.hidden = true; panel.style.display = 'none'; }
+        });
+      });
+
+      // small helpful niceties
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
